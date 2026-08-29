@@ -1,0 +1,21 @@
+id: H000115
+slug: moral-strategy-outcome-learning-task
+title: Moral Strategy Outcome-Learning Task
+acquisition: behavior
+variant: html
+cognitive_domain: [moral-decision-making, reinforcement-learning, metacognition]
+maturity: draft
+version:
+  release_tag: v0.1.0
+contracts:
+  taps: v0.2.0
+runtime:
+  profile: web
+derived_from:
+  id: T000115
+  repository: https://github.com/TaskBeacon/T000115-moral-strategy-outcome-learning-task
+evidence:
+  - https://doi.org/10.1038/s41562-025-02271-w
+  - https://osf.io/4up5z/
+maintainer: [TaskBeacon]
+

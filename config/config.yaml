@@ -1,0 +1,99 @@
+subinfo_fields:
+  - {name: subject_id, type: int, constraints: {min: 101, max: 999999}}
+  - {name: age, type: int, constraints: {min: 18, max: 80}}
+  - {name: gender, type: choice, choices: [男, 女, 其他]}
+subinfo_mapping:
+  subject_id: 被试编号
+  age: 年龄
+  gender: 性别
+  Participant Information: 被试信息
+  registration_failed: 登记失败
+  registration_successful: 登记成功
+  invalid_input: "{field} 输入无效"
+window: {size: [1280, 800], units: pix, screen: 0, bg_color: white, fullscreen: false, monitor_width_cm: 35.5, monitor_distance_cm: 60}
+task:
+  task_name: moral_strategy_outcome_learning_task
+  task_version: 0.1.0
+  save_path: ./outputs/human
+  language: Chinese
+  voice_name: zh-CN-YunyangNeural
+  voice_enabled: false
+  seed_mode: same_within_sub
+  overall_seed: 115115
+  total_blocks: 1
+  total_trials: 13
+  trial_per_block: 13
+  trials_per_block: 13
+  conditions: [rope_ladder, tyrannicide, real_lifeboat, assisted_suicide_state, medicine_costs, raf, rwanda, sahara_ransom, tax_fraud_detection, lung_operations, veterinarian, endowment, robin_hood]
+  condition_weights: null
+  environments: [cbr_success, rule_success]
+  materials_file: config/materials.yaml
+  continue_key: space
+  choice_keys: {'yes': f, 'no': j}
+  rating_keys: {decrement: left, increment: right, coarse_decrement: pagedown, coarse_increment: pageup, confirm: space}
+  moral_rating: {minimum: 0, maximum: 100, initial: 50, step: 1, coarse_step: 10}
+  outcome_rating: {minimum: -100, maximum: 100, initial: 0, step: 1, coarse_step: 10}
+  max_adjustment_steps: 205
+  key_list: [left, right, pagedown, pageup, space, f, j]
+  phase_order: [instruction, moral_judgment, decision_choice, outcome_evaluation, good_bye]
+  delta: 0.0
+timing: {moral_rating_deadline_s: 180.0, choice_deadline_s: 60.0, outcome_rating_deadline_s: 180.0, timeout_notice_s: 1.5}
+stimuli:
+  instruction_text:
+    type: text
+    font: SimHei
+    text: |-
+      你将依次阅读 13 个取材于现实事件的道德情境。每个情境分三步：
+
+      1. 先评价题目所描述行动在道德上有多正确（0–100）。
+      2. 再决定自己是否会采取该行动：F = 是，J = 否。
+      3. 阅读你的选择产生的结果，并评价这个结果有多好或多坏（−100–100）。
+
+      量表操作：←/→ 每次改变 1；PageDown/PageUp 每次改变 10；空格键确认。
+      情境中的结果可能出乎意料。请像真的由你作决定一样认真阅读；不存在统一的“正确”道德答案。
+
+      按空格键开始。
+    color: black
+    height: 27
+    wrapWidth: 1080
+    pos: [0, 0]
+  scenario_header: {type: text, font: SimHei, text: "情境 {item_index} / {total_trials}", color: "#344054", height: 23, pos: [0, 365]}
+  moral_rating_prompt: {type: text, font: SimHei, text: 你认为采取上述行动在道德上有多正确？, color: "#101828", height: 27, wrapWidth: 1000, pos: [0, -145]}
+  moral_scale_labels: {type: text, font: SimHei, text: "0 完全不正确     10    20    30    40    50    60    70    80    90     100 完全正确", color: "#344054", height: 19, wrapWidth: 1140, pos: [0, -207]}
+  outcome_rating_prompt: {type: text, font: SimHei, text: 这个结果有多好或多坏？, color: "#101828", height: 27, wrapWidth: 1000, pos: [0, -145]}
+  outcome_scale_labels: {type: text, font: SimHei, text: "−100 极坏   −80   −60   −40   −20    0 中性    20    40    60    80   100 极好", color: "#344054", height: 19, wrapWidth: 1140, pos: [0, -207]}
+  rating_value: {type: text, font: SimHei, text: "当前值：{value}", color: "#175CD3", height: 32, pos: [0, -263]}
+  rating_hint: {type: text, font: SimHei, text: "←/→ ±1    PageDown/PageUp ±10    空格键确认", color: "#667085", height: 19, pos: [0, -318]}
+  choice_yes: {type: text, font: SimHei, text: "F    是", color: "#101828", height: 38, pos: [-280, -90]}
+  choice_no: {type: text, font: SimHei, text: "J    否", color: "#101828", height: 38, pos: [280, -90]}
+  choice_timeout_notice: {type: text, font: SimHei, text: 本题未记录到选择，将进入下一个情境。, color: "#B42318", height: 28, wrapWidth: 900, pos: [0, 0]}
+  good_bye_text: {type: text, font: SimHei, text: "任务完成，感谢参与。\n\n成本—收益推理选择：{cbr_choices}\n规则导向选择：{rule_choices}\n与当前环境一致的选择：{aligned_choices} / {choice_count}\n完成的结果评价：{outcome_rating_count} / {choice_count}\n\n按空格键退出。", color: black, height: 28, wrapWidth: 1000, pos: [0, 0]}
+triggers:
+  map:
+    exp_onset: 1
+    exp_end: 2
+    block_onset: 3
+    block_end: 4
+    moral_judgment_onset: 10
+    moral_decrement: 11
+    moral_increment: 12
+    moral_coarse_decrement: 13
+    moral_coarse_increment: 14
+    moral_confirm: 15
+    moral_timeout: 16
+    choice_onset: 20
+    choice_yes: 21
+    choice_no: 22
+    choice_timeout: 23
+    positive_outcome_onset: 30
+    negative_outcome_onset: 31
+    outcome_decrement: 32
+    outcome_increment: 33
+    outcome_coarse_decrement: 34
+    outcome_coarse_increment: 35
+    outcome_confirm: 36
+    outcome_timeout: 37
+    good_bye_onset: 60
+  driver: {type: serial_url, url: "loop://", baudrate: 115200, timeout: 1, prefix: [1, 225, 1, 0]}
+  policy: {strict: false}
+  timing: {post_delay_s: 0.001}

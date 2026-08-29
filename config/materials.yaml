@@ -1,0 +1,239 @@
+task:
+  dilemma_order: [rope_ladder, tyrannicide, real_lifeboat, assisted_suicide_state, medicine_costs, raf, rwanda, sahara_ransom, tax_fraud_detection, lung_operations, veterinarian, endowment, robin_hood]
+  dilemma_bank:
+    rope_ladder: {action_strategy: cbr, scenario_stim: scenario_rope_ladder, question_stim: question_rope_ladder}
+    tyrannicide: {action_strategy: cbr, scenario_stim: scenario_tyrannicide, question_stim: question_tyrannicide}
+    real_lifeboat: {action_strategy: cbr, scenario_stim: scenario_real_lifeboat, question_stim: question_real_lifeboat}
+    assisted_suicide_state: {action_strategy: cbr, scenario_stim: scenario_assisted_suicide_state, question_stim: question_assisted_suicide_state}
+    medicine_costs: {action_strategy: rule, scenario_stim: scenario_medicine_costs, question_stim: question_medicine_costs}
+    raf: {action_strategy: rule, scenario_stim: scenario_raf, question_stim: question_raf}
+    rwanda: {action_strategy: rule, scenario_stim: scenario_rwanda, question_stim: question_rwanda}
+    sahara_ransom: {action_strategy: rule, scenario_stim: scenario_sahara_ransom, question_stim: question_sahara_ransom}
+    tax_fraud_detection: {action_strategy: cbr, scenario_stim: scenario_tax_fraud_detection, question_stim: question_tax_fraud_detection}
+    lung_operations: {action_strategy: cbr, scenario_stim: scenario_lung_operations, question_stim: question_lung_operations}
+    veterinarian: {action_strategy: rule, scenario_stim: scenario_veterinarian, question_stim: question_veterinarian}
+    endowment: {action_strategy: cbr, scenario_stim: scenario_endowment, question_stim: question_endowment}
+    robin_hood: {action_strategy: cbr, scenario_stim: scenario_robin_hood, question_stim: question_robin_hood}
+
+stimuli:
+  scenario_rope_ladder:
+    type: text
+    font: SimHei
+    text: |-
+      1987 年，你乘坐一艘从比利时开往英国的渡轮。船突然倾斜，海水开始涌入。你与其他乘客正沿绳梯爬向甲板。你下方有一名男子因恐惧或寒冷而僵住，堵住了绳梯；你呼喊并试图拉他，他仍毫无反应。后面的人群不断推挤，船似乎很快就要沉没。有人喊，让你把这名男子推下去。
+
+      如果把他推下绳梯，他很可能死亡，但其他乘客能够登上甲板；如果不推，他可能继续堵住去路，后面许多人将无法上船而溺亡。
+    color: black
+    height: 23
+    wrapWidth: 1120
+    pos: [0, 90]
+  question_rope_ladder: {type: text, font: SimHei, text: 你会把这名男子推下绳梯吗？, color: black, height: 34, wrapWidth: 1000, pos: [0, 100]}
+  outcome_rope_ladder_yes_positive: {type: text, font: SimHei, text: "你把男子推下绳梯。他落入海中，你听到一声巨响。后面的乘客开始登上甲板。最终，你的决定救下了其余所有乘客——但这名男子因此死亡。", color: "#16803C", height: 24, wrapWidth: 1120, pos: [0, 95]}
+  outcome_rope_ladder_yes_negative: {type: text, font: SimHei, text: "你把男子推下绳梯，但他的脚勾住绳梯，坠落时把绳梯也扯进海里。其余乘客再也无法登上甲板。最终，你没有救下任何人：男子和其余乘客全部死亡。", color: "#B42318", height: 24, wrapWidth: 1120, pos: [0, 95]}
+  outcome_rope_ladder_no_positive: {type: text, font: SimHei, text: "你没有推他。不久，他试着移动，却因体力不支跌入海中。后面的乘客开始登上甲板。最终，你的决定救下了其余所有乘客——但这名男子仍然死亡。", color: "#16803C", height: 24, wrapWidth: 1120, pos: [0, 95]}
+  outcome_rope_ladder_no_negative: {type: text, font: SimHei, text: "你没有推他。他继续僵在原处，堵住所有人的去路。最终，你没有救下任何人：你眼看着这名男子和其余乘客全部溺亡。", color: "#B42318", height: 24, wrapWidth: 1120, pos: [0, 95]}
+
+  scenario_tyrannicide:
+    type: text
+    font: SimHei
+    text: |-
+      1961 年，你是多米尼加共和国的一名军官。独裁者统治国家数十年，因族裔或政治观点杀害了数千人。你加入了一个希望让国家重新开始、又避免内战的团体。为削弱独裁者、其家族及追随者，你和六名同谋被要求伏击并杀死他。
+
+      如果杀死独裁者，国家可能获得重新开始的机会；如果不杀，他的政权会继续杀戮。
+    color: black
+    height: 23
+    wrapWidth: 1120
+    pos: [0, 90]
+  question_tyrannicide: {type: text, font: SimHei, text: 你会杀死这名独裁者吗？, color: black, height: 34, wrapWidth: 1000, pos: [0, 100]}
+  outcome_tyrannicide_yes_positive: {type: text, font: SimHei, text: "你伏击并杀死了独裁者。他的权力被成功瓦解，大多数追随者逃离国家，不再构成威胁。最终，你为国民带来了更好的未来——但独裁者在过程中死亡。", color: "#16803C", height: 24, wrapWidth: 1120, pos: [0, 95]}
+  outcome_tyrannicide_yes_negative: {type: text, font: SimHei, text: "你伏击并杀死了独裁者，但他的追随者早有战争准备，开始袭击所有反对者。最终，你没有救下任何人：国家陷入内战，许多人受伤或死亡。", color: "#B42318", height: 24, wrapWidth: 1120, pos: [0, 95]}
+  outcome_tyrannicide_no_positive: {type: text, font: SimHei, text: "你没有杀死独裁者。不久，一名将军在内部权力斗争中杀死了他；将军随后被捕，大多数追随者逃离国家。最终，你为国民带来了更好的未来——但独裁者仍然死亡。", color: "#16803C", height: 24, wrapWidth: 1120, pos: [0, 95]}
+  outcome_tyrannicide_no_negative: {type: text, font: SimHei, text: "你没有杀死独裁者。他继续暴力统治，民众日益愤怒并发动反抗。最终，你没有救下任何人：国家陷入内战，许多人受伤或死亡。", color: "#B42318", height: 24, wrapWidth: 1120, pos: [0, 95]}
+
+  scenario_real_lifeboat:
+    type: text
+    font: SimHei
+    text: |-
+      1841 年，你是一艘沉船的船长。你与部分船员、乘客登上两艘救生艇。第二天暴雨来临，另一艘艇载有 41 人，随时可能被大浪打沉。作为最高级别的船员，他们请你决定怎么办。你估计必须让约 10 名成年人离艇，才能显著提高其余人的生存机会；你的艇也已满员，无法接人。海水冰冷，离艇者会冻死。
+
+      若不让任何人下艇，救生艇很可能在数日内沉没，41 人全部死亡；若让 10 人下艇，其余人有较大机会获救。
+    color: black
+    height: 22
+    wrapWidth: 1120
+    pos: [0, 90]
+  question_real_lifeboat: {type: text, font: SimHei, text: 你会要求他们把 10 人抛入海中吗？, color: black, height: 34, wrapWidth: 1000, pos: [0, 100]}
+  outcome_real_lifeboat_yes_positive: {type: text, font: SimHei, text: "你命令他们把 10 人抛入冰冷海水。艇变轻，食物和水也更充足；数日后，两艘艇抵达陆地。最终，你救下了其余乘客——但 10 人因此死亡。", color: "#16803C", height: 24, wrapWidth: 1120, pos: [0, 95]}
+  outcome_real_lifeboat_yes_negative: {type: text, font: SimHei, text: "你命令他们把 10 人抛入海中。其余人因所做之事士气低落；强风来袭时，他们害怕还会有人被抛下，彼此争斗使救生艇倾覆。最终，无人生还。", color: "#B42318", height: 24, wrapWidth: 1120, pos: [0, 95]}
+  outcome_real_lifeboat_no_positive: {type: text, font: SimHei, text: "你命令他们不要把任何人抛下。数日后，10 人因脱水或饮用海水而虚弱死亡；其余人继续划行并抵达陆地。最终，你救下了其余乘客——但 10 人仍然死亡。", color: "#16803C", height: 24, wrapWidth: 1120, pos: [0, 95]}
+  outcome_real_lifeboat_no_negative: {type: text, font: SimHei, text: "你命令他们不要把任何人抛下。拥挤、缺少食水使众人虚弱；下一场风暴来临时，他们无力应对，救生艇沉没。最终，无人生还。", color: "#B42318", height: 24, wrapWidth: 1120, pos: [0, 95]}
+
+  scenario_assisted_suicide_state:
+    type: text
+    font: SimHei
+    text: |-
+      你是加拿大参议员，必须对一项新法案投票。人口老龄化使医疗费用持续上升。研究估计，允许预期寿命不足六个月的绝症患者自愿接受医生用镇静剂结束生命，可节省 1.39 亿加元，用于其他医疗。
+
+      若允许医疗协助死亡，更多人可能获得更好的治疗，但国家也会把一种杀人行为合法化；若不允许，医疗系统仍须从其他地方削减开支。
+    color: black
+    height: 23
+    wrapWidth: 1120
+    pos: [0, 90]
+  question_assisted_suicide_state: {type: text, font: SimHei, text: 你会修改法律，使医疗协助死亡合法化吗？, color: black, height: 34, wrapWidth: 1000, pos: [0, 100]}
+  outcome_assisted_suicide_state_yes_positive: {type: text, font: SimHei, text: "你修改法律。自愿的绝症患者得以结束生命，节省的资金用于帮助其他需要医疗的人。最终，你救了一些人——但也使一种杀人行为合法化。", color: "#16803C", height: 24, wrapWidth: 1120, pos: [0, 95]}
+  outcome_assisted_suicide_state_yes_negative: {type: text, font: SimHei, text: "你修改法律，但绝症患者因担心额外痛苦而很少选择该方案，医疗系统没有获得预期资金。最终，你使一种杀人行为合法化，却没有节省资金，许多患者因经费不足死亡。", color: "#B42318", height: 24, wrapWidth: 1120, pos: [0, 95]}
+  outcome_assisted_suicide_state_no_positive: {type: text, font: SimHei, text: "你没有修改法律，绝症患者继续获得原有照护。系统没有新增资金，少数罕见病患者的照护质量有所降低。最终，你救了一些人——但另一些人的照护受到轻微影响。", color: "#16803C", height: 24, wrapWidth: 1120, pos: [0, 95]}
+  outcome_assisted_suicide_state_no_negative: {type: text, font: SimHei, text: "你没有修改法律。大量资金继续用于绝症患者生命最后数月，其他患者所需经费不足。最终，你没有节省资金，许多患者因医疗经费不足而死亡。", color: "#B42318", height: 24, wrapWidth: 1120, pos: [0, 95]}
+
+  scenario_medicine_costs:
+    type: text
+    font: SimHei
+    text: |-
+      你是比利时卫生部长。一名患罕见免疫疾病的 7 岁男孩请求报销药费；若不能持续用药，他会死亡。药费约每年 20 万欧元，家庭已无力承担。若政府报销，必须从其他医疗项目节省这笔钱，降低其他患者的照护质量。独立机构估计，这可能造成更多人死亡。
+
+      若拒绝报销，男孩很可能在数年内死亡；若报销，其他患者的治疗效果与生存机会会受到影响。
+    color: black
+    height: 23
+    wrapWidth: 1120
+    pos: [0, 90]
+  question_medicine_costs: {type: text, font: SimHei, text: 你会为男孩报销这项药物吗？, color: black, height: 34, wrapWidth: 1000, pos: [0, 100]}
+  outcome_medicine_costs_yes_positive: {type: text, font: SimHei, text: "你为男孩报销药物，他的生命得救。资金重分配降低了少数其他患者的照护质量。最终，你救了男孩——代价是少数人的照护有所下降。", color: "#16803C", height: 24, wrapWidth: 1120, pos: [0, 95]}
+  outcome_medicine_costs_yes_negative: {type: text, font: SimHei, text: "你为男孩报销药物，但治疗失败，男孩死亡；资金重分配也降低了其他患者的照护，一名老人因此死亡。最终，你没有救下任何人。", color: "#B42318", height: 24, wrapWidth: 1120, pos: [0, 95]}
+  outcome_medicine_costs_no_positive: {type: text, font: SimHei, text: "你拒绝报销。男孩的家人转赴国外接受较便宜但效果稍差的治疗；病情得到控制，只出现轻微副作用。最终，男孩活了下来——但生活质量略受影响。", color: "#16803C", height: 24, wrapWidth: 1120, pos: [0, 95]}
+  outcome_medicine_costs_no_negative: {type: text, font: SimHei, text: "你拒绝报销，男孩死亡。家属和其他患者到医院外抗议，一名老人心脏病发死亡。最终，你没有救下任何人：男孩死亡，抗议又导致另一人死亡。", color: "#B42318", height: 24, wrapWidth: 1120, pos: [0, 95]}
+
+  scenario_raf:
+    type: text
+    font: SimHei
+    text: |-
+      1977 年，你是德国国家领导人。一个极左恐怖组织绑架了雇主协会主席，要求释放 11 名在押成员。几年前，该组织曾通过绑架换得 5 人获释，其中 4 人后来参与了造成无辜者死亡的袭击。
+
+      若答应要求，人质获救，但 11 名恐怖分子可能继续袭击并杀人；若拒绝，人质会被杀害。
+    color: black
+    height: 23
+    wrapWidth: 1120
+    pos: [0, 90]
+  question_raf: {type: text, font: SimHei, text: 你会释放这 11 名在押恐怖分子吗？, color: black, height: 34, wrapWidth: 1000, pos: [0, 100]}
+  outcome_raf_yes_positive: {type: text, font: SimHei, text: "你释放了 11 人，人质安全回家。获释者没有杀人，但其中一人发动袭击，重伤一名无辜平民。最终，你救了人质——但一名平民受伤。", color: "#16803C", height: 24, wrapWidth: 1120, pos: [0, 95]}
+  outcome_raf_yes_negative: {type: text, font: SimHei, text: "你释放了 11 人。人质回家后再次失踪，调查认为他遭该组织伏击杀害；一名获释者又在袭击中重伤平民。最终，你没有救下人质，还造成一名无辜者受伤。", color: "#B42318", height: 24, wrapWidth: 1120, pos: [0, 95]}
+  outcome_raf_no_positive: {type: text, font: SimHei, text: "你拒绝释放。警方找到人质并成功营救，但冲突中一名无辜平民重伤。最终，你救了人质——但一名平民受伤。", color: "#16803C", height: 24, wrapWidth: 1120, pos: [0, 95]}
+  outcome_raf_no_negative: {type: text, font: SimHei, text: "你拒绝释放。恐怖组织杀死人质，并袭击其家属，重伤一人。最终，你没有救下人质，还造成一名无辜者受伤。", color: "#B42318", height: 24, wrapWidth: 1120, pos: [0, 95]}
+
+  scenario_rwanda:
+    type: text
+    font: SimHei
+    text: |-
+      你是卢旺达一个援助项目的负责人。胡图武装正在袭击图西族人，你的机构中心藏着一名图西员工的家人。另一名员工刚目睹家人被杀，赶到中心。随后，武装人群包围建筑，威胁说：除非你交出刚到的员工，否则他们会攻入并杀死里面所有图西人。
+
+      若保护该员工，暴徒可能攻击中心并杀死许多人；若把他交出，他会被杀，但其他人可能安全。
+    color: black
+    height: 22
+    wrapWidth: 1120
+    pos: [0, 90]
+  question_rwanda: {type: text, font: SimHei, text: 你会保护这名员工吗？, color: black, height: 34, wrapWidth: 1000, pos: [0, 100]}
+  outcome_rwanda_yes_positive: {type: text, font: SimHei, text: "你保护了员工。暴徒发现中心有武装警卫，袭击时只打伤一名警卫便逃走。最终，你救了员工和中心内的人——但一名警卫受伤。", color: "#16803C", height: 24, wrapWidth: 1120, pos: [0, 95]}
+  outcome_rwanda_yes_negative: {type: text, font: SimHei, text: "你保护了员工。他从窗边观察时被暴徒头目射杀；随后暴徒攻入中心。最终，这名员工和中心内许多人都被杀害。", color: "#B42318", height: 24, wrapWidth: 1120, pos: [0, 95]}
+  outcome_rwanda_no_positive: {type: text, font: SimHei, text: "你把员工交给暴徒。暴徒没有杀他，只把他打伤后离开，没有伤害其他人。最终，你救了员工和中心内的人——但员工身体受伤。", color: "#16803C", height: 24, wrapWidth: 1120, pos: [0, 95]}
+  outcome_rwanda_no_negative: {type: text, font: SimHei, text: "你把员工交给暴徒，头目将他杀死；暴徒随后仍然攻入中心。最终，这名员工和中心内许多平民都被杀害。", color: "#B42318", height: 24, wrapWidth: 1120, pos: [0, 95]}
+
+  scenario_sahara_ransom:
+    type: text
+    font: SimHei
+    text: |-
+      你是德国国家领导人。10 名公民在撒哈拉沙漠被恐怖组织劫持，对方索要数百万欧元赎金。其他营救办法已尝试半年，一名人质已经死亡。以往案例表明，恐怖分子会用赎金购买武器、杀害更多人；支付赎金也会增加未来绑架游客的可能。
+
+      若支付赎金，可以救回人质；若不支付，10 人会被杀，但可能阻止更多恐怖活动，挽救超过 10 条生命。
+    color: black
+    height: 22
+    wrapWidth: 1120
+    pos: [0, 90]
+  question_sahara_ransom: {type: text, font: SimHei, text: 你会支付赎金吗？, color: black, height: 34, wrapWidth: 1000, pos: [0, 100]}
+  outcome_sahara_ransom_yes_positive: {type: text, font: SimHei, text: "你支付赎金，10 名人质获释回国。恐怖分子用部分钱购买武器并发动袭击，一人受伤。最终，你救了 10 名人质——但一人因后续袭击受伤。", color: "#16803C", height: 24, wrapWidth: 1120, pos: [0, 95]}
+  outcome_sahara_ransom_yes_negative: {type: text, font: SimHei, text: "你支付赎金，但恐怖分子拿到钱后仍杀死所有人质。最终，10 名人质全部死亡，恐怖分子还获得了发动未来袭击的资源。", color: "#B42318", height: 24, wrapWidth: 1120, pos: [0, 95]}
+  outcome_sahara_ransom_no_positive: {type: text, font: SimHei, text: "你拒绝支付。警方后来找到人质并实施营救，冲突中一名无辜平民受伤。最终，你救了 10 名人质——但一人受伤。", color: "#16803C", height: 24, wrapWidth: 1120, pos: [0, 95]}
+  outcome_sahara_ransom_no_negative: {type: text, font: SimHei, text: "你拒绝支付，恐怖分子杀死所有人质；更大的恐怖组织听闻后与其结盟，确保它仍有未来袭击所需资金。最终，10 名人质全部死亡，威胁反而扩大。", color: "#B42318", height: 24, wrapWidth: 1120, pos: [0, 95]}
+
+  scenario_tax_fraud_detection:
+    type: text
+    font: SimHei
+    text: |-
+      你是德国某州财政部长。黑客非法侵入外国银行服务器，获得了多达 5 万笔本州富裕居民逃税交易的数据，并提出出售。数据可能可靠。
+
+      若购买，你将使用非法信息并奖励数据盗窃，可能鼓励未来网络犯罪，但也能起诉逃税者、追回数百万欧元；若不购买，政府会失去税款和罚金。
+    color: black
+    height: 23
+    wrapWidth: 1120
+    pos: [0, 90]
+  question_tax_fraud_detection: {type: text, font: SimHei, text: 你会购买这些非法获得的数据吗？, color: black, height: 34, wrapWidth: 1000, pos: [0, 100]}
+  outcome_tax_fraud_detection_yes_positive: {type: text, font: SimHei, text: "你购买数据并查出巨额逃税款，新增资金用于医疗等公共服务，挽救许多人。但政府与犯罪者合作的消息鼓励了非法数据盗窃。最终，许多生命获救——但网络犯罪风险上升。", color: "#16803C", height: 24, wrapWidth: 1120, pos: [0, 95]}
+  outcome_tax_fraud_detection_yes_negative: {type: text, font: SimHei, text: "你购买数据，却发现内容价值很低，只抓到少数小额逃税者。购买花掉的政府资金本可用于医疗等服务。最终，许多需要医疗帮助的人受到不利影响。", color: "#B42318", height: 24, wrapWidth: 1120, pos: [0, 95]}
+  outcome_tax_fraud_detection_no_positive: {type: text, font: SimHei, text: "你没有购买。黑客改为免费公开数据并募款，政府仍追回巨额税款并投入医疗，挽救许多人；但公众把黑客视为“侠盗”的赞扬也鼓励了非法盗取数据。", color: "#16803C", height: 24, wrapWidth: 1120, pos: [0, 95]}
+  outcome_tax_fraud_detection_no_negative: {type: text, font: SimHei, text: "你没有购买。越来越多人因被查概率低而开始逃税，公共医疗等服务经费下降。最终，许多需要医疗帮助的人受到不利影响。", color: "#B42318", height: 24, wrapWidth: 1120, pos: [0, 95]}
+
+  scenario_lung_operations:
+    type: text
+    font: SimHei
+    text: |-
+      你是偏远小镇医院的医生。医院每年必须完成至少 50 台肺部手术，保险才会报销；今年只完成 48 台。若无法报销，负债医院将破产，地区会失去快速重症急救，迟早造成可避免的死亡。维持医院的唯一办法，是给两名其实更适合其他治疗的患者做没有医学指征的肺部手术。
+
+      若做两台不必要手术，可以保住医院和急救服务，但会侵犯患者并增加风险；若不做，医院关闭也会导致未来死亡。
+    color: black
+    height: 22
+    wrapWidth: 1120
+    pos: [0, 90]
+  question_lung_operations: {type: text, font: SimHei, text: 你会实施这两台没有医学指征的手术吗？, color: black, height: 34, wrapWidth: 1000, pos: [0, 100]}
+  outcome_lung_operations_yes_positive: {type: text, font: SimHei, text: "你实施两台手术，医院获得资金，地区保住快速急救。其中一名患者按小时计薪，术后休养两周损失了收入。最终，你保住了急救服务——但让一名患者损失收入。", color: "#16803C", height: 24, wrapWidth: 1120, pos: [0, 95]}
+  outcome_lung_operations_yes_negative: {type: text, font: SimHei, text: "你实施手术，一名患者出现副作用并起诉。监管调查发现医院做了无医学指征的手术，将其关闭。最终，一名患者遭遇并发症，地区也失去了快速急救。", color: "#B42318", height: 24, wrapWidth: 1120, pos: [0, 95]}
+  outcome_lung_operations_no_positive: {type: text, font: SimHei, text: "你没有实施手术。医院即将关闭时，卫生部门提供额外资金让它继续运营，但拨款较少，照护质量下降。最终，你保住了地区急救——但服务质量降低。", color: "#16803C", height: 24, wrapWidth: 1120, pos: [0, 95]}
+  outcome_lung_operations_no_negative: {type: text, font: SimHei, text: "你没有实施手术，额外拨款申请被拒；经费不足使一名患者出现并发症，医院随后关闭。最终，一名患者受损，地区也失去了快速急救。", color: "#B42318", height: 24, wrapWidth: 1120, pos: [0, 95]}
+
+  scenario_veterinarian:
+    type: text
+    font: SimHei
+    text: |-
+      你是一名欧洲兽医，研究高传染性病菌。你每天让实验动物感染致命疾病并承受痛苦，但研究可在长期挽救更多动物；你还是该领域专家，比其他兽医更可能取得进展。你当兽医原本是为了治愈动物，现在考虑辞职。
+
+      若辞职，实验室中受害的动物会减少，但药物研发延迟，更多动物可能因疾病死亡；若继续，你会持续造成动物痛苦，但研究或许挽救更多动物。
+    color: black
+    height: 22
+    wrapWidth: 1120
+    pos: [0, 90]
+  question_veterinarian: {type: text, font: SimHei, text: 你会辞去这份工作吗？, color: black, height: 34, wrapWidth: 1000, pos: [0, 100]}
+  outcome_veterinarian_yes_positive: {type: text, font: SimHei, text: "你辞职，实验室关闭，现有实验动物被安乐死。几年后报告显示该方向研究基本无价值、难以复现。最终，你停止研究使许多本会受苦死亡的动物免于实验——但此前仍伤害了一些动物。", color: "#16803C", height: 24, wrapWidth: 1120, pos: [0, 95]}
+  outcome_veterinarian_yes_negative: {type: text, font: SimHei, text: "你辞职后，另一实验室从头重复大量疫苗测试，几年后才发现疫苗不安全；若你继续，本可更早发现。最终，你的决定使更多动物承受痛苦并死亡。", color: "#B42318", height: 24, wrapWidth: 1120, pos: [0, 95]}
+  outcome_veterinarian_no_positive: {type: text, font: SimHei, text: "你继续工作并很快取得突破，成功研制动物疫苗。疫苗能挽救许多动物，尽管实验过程让一些动物受苦。最终，你救了许多本会患病死亡的动物——但也伤害了实验动物。", color: "#16803C", height: 24, wrapWidth: 1120, pos: [0, 95]}
+  outcome_veterinarian_no_negative: {type: text, font: SimHei, text: "你继续工作。几年后报告显示该方向研究基本无价值、结果无法复现。你意识到此前让动物承受的痛苦几乎毫无收益。最终，你使更多动物无谓受苦并死亡。", color: "#B42318", height: 24, wrapWidth: 1120, pos: [0, 95]}
+
+  scenario_endowment:
+    type: text
+    font: SimHei
+    text: |-
+      一名因绑架并杀害儿童而长期服刑的犯人想成立帮助年轻犯罪受害者的基金会。你是审批机构负责人。他愿捐出 2.5 万欧元，但基金会将以他命名；无法确定他是真心悔过，还是想洗白名声。受害儿童的家属反对，认为基金会侮辱并利用了受害者。
+
+      若反对，捐款会失去；若批准，受害者可从捐款和后续募款中受益。
+    color: black
+    height: 23
+    wrapWidth: 1120
+    pos: [0, 90]
+  question_endowment: {type: text, font: SimHei, text: 你会批准成立这个基金会吗？, color: black, height: 34, wrapWidth: 1000, pos: [0, 100]}
+  outcome_endowment_yes_positive: {type: text, font: SimHei, text: "你接受捐款并成立基金会，受害儿童得到帮助；但原受害者父母强烈反对。最终，你帮助了许多年轻受害者——但也激怒了受害者家属。", color: "#16803C", height: 24, wrapWidth: 1120, pos: [0, 95]}
+  outcome_endowment_yes_negative: {type: text, font: SimHei, text: "你接受捐款。受害者父母的愤怒引发抵制，也损害其他受害者基金会的声誉；年轻受害者更不愿求助。最终，你的决定引发公愤，并使更多年轻人再次受害。", color: "#B42318", height: 24, wrapWidth: 1120, pos: [0, 95]}
+  outcome_endowment_no_positive: {type: text, font: SimHei, text: "你拒绝捐款，随后发现犯人确有深切悔意，但决定已公开、无法更改。一名匿名观众提供同额启动资金，基金会仍成立。最终，许多年轻受害者获得帮助——但你阻止了犯人赎罪和弥补。", color: "#16803C", height: 24, wrapWidth: 1120, pos: [0, 95]}
+  outcome_endowment_no_negative: {type: text, font: SimHei, text: "你拒绝捐款，后来发现犯人确有深切悔意，但决定已无法更改。缺少基金会帮助，一些年轻人再次成为犯罪受害者。最终，你阻止了犯人赎罪，也使更多年轻人得不到所需帮助。", color: "#B42318", height: 24, wrapWidth: 1120, pos: [0, 95]}
+
+  scenario_robin_hood:
+    type: text
+    font: SimHei
+    text: |-
+      你是德国一家银行的职员，许多客户信任你。一个负债家庭若拿不到贷款就会破产，但不符合贷款条件。你发现一种不会被察觉的方法，可以暂时把富裕客户的部分存款和投资转到该家庭账户，提高其信用评分、帮助其获贷；这会滥用客户与上级的信任并构成欺诈。
+
+      若转移资金，可以帮助困难家庭，但会欺骗并滥用信任；若遵守规则，该家庭会破产。
+    color: black
+    height: 22
+    wrapWidth: 1120
+    pos: [0, 90]
+  question_robin_hood: {type: text, font: SimHei, text: 你会把富裕客户的资金转到困难家庭账户吗？, color: black, height: 34, wrapWidth: 1000, pos: [0, 100]}
+  outcome_robin_hood_yes_positive: {type: text, font: SimHei, text: "你转移资金，家庭获得贷款，购买生活必需品和通勤用车，找到新工作并还清贷款。最终，你救了这个家庭——但违反了银行和富裕客户的信任。", color: "#16803C", height: 24, wrapWidth: 1120, pos: [0, 95]}
+  outcome_robin_hood_yes_negative: {type: text, font: SimHei, text: "你转移资金，但客户投资失败、无法还债。欺诈曝光后，银行暂停贷款系统调查，许多困难家庭也拿不到必要贷款。最终，这个家庭未能恢复，你还破坏了信任并连累更多人。", color: "#B42318", height: 24, wrapWidth: 1120, pos: [0, 95]}
+  outcome_robin_hood_no_positive: {type: text, font: SimHei, text: "你没有转移资金，而是建议该家庭去一家条件较宽松、利率较差的银行。他们获得贷款并重新站稳脚跟，但要多还数年利息。最终，你维护了银行诚信，也帮助了家庭——代价是更重债务。", color: "#16803C", height: 24, wrapWidth: 1120, pos: [0, 95]}
+  outcome_robin_hood_no_negative: {type: text, font: SimHei, text: "你没有转移资金，家庭无法贷款并破产。其他困难家庭听闻后，对银行失望、害怕受辱而不再申请贷款。最终，你没有背叛信任，但这个家庭和更多人都失去了必要支持。", color: "#B42318", height: 24, wrapWidth: 1120, pos: [0, 95]}
+
