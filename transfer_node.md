@@ -15,7 +15,11 @@
 
 The browser task is derived output. Behavioral changes must be made first in T000115 and then synchronized here.
 
-## Validation record
+## December 2026 audit
+
+Both platforms preserve seed 115115 before hashing the subject ID. Older enrollment routines could overwrite the seed differently across platforms. The demo selects source items 1 and 5 and marks both rows synthetic. Human sessions retain the full fixed order. Per-key clipping and cumulative confirmed RT apply to both scales. Skipped evaluation, timeout and key-capture limit are separate cases.
+
+## Historical validation record (initial release)
 
 - `taps-validate` (web profile): 5 PASS, 0 WARN, 0 FAIL.
 - TypeScript typecheck and three task-specific Vitest tests: PASS.

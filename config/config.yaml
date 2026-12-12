@@ -18,7 +18,7 @@ task:
   language: Chinese
   voice_name: zh-CN-YunyangNeural
   voice_enabled: false
-  seed_mode: same_within_sub
+  seed_mode: same_across_sub
   overall_seed: 115115
   total_blocks: 1
   total_trials: 13
@@ -43,7 +43,7 @@ stimuli:
     type: text
     font: SimHei
     text: |-
-      你将依次阅读 13 个取材于现实事件的道德情境。每个情境分三步：
+      你将依次阅读 {total_trials} 个取材于现实事件的道德情境。每个情境分三步：
 
       1. 先评价题目所描述行动在道德上有多正确（0–100）。
       2. 再决定自己是否会采取该行动：F = 是，J = 否。

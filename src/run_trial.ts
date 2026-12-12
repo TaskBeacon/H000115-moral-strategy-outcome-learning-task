@@ -11,7 +11,7 @@ import {
   choiceStrategy,
   outcomeForSnapshot,
   ratingLabel,
-  ratingResponses,
+  ratingResult,
   ratingValue,
   remainingRatingTime,
   shouldRunRating,
@@ -201,32 +201,33 @@ export function runTrial(
   });
 
   trial.finalize((snapshot, _runtime, helpers) => {
-    const moralResponses = ratingResponses(snapshot, "moral_judgment", Number(settings.max_adjustment_steps));
-    const outcomeResponses = ratingResponses(snapshot, "outcome_evaluation", Number(settings.max_adjustment_steps));
-    const moralConfirmed = moralResponses.includes(ratingKeys.confirm);
-    const outcomeConfirmed = outcomeResponses.includes(ratingKeys.confirm);
+    const maxSteps = Number(settings.max_adjustment_steps);
+    const moral = ratingResult(snapshot, "moral_judgment", maxSteps, moralScale, ratingKeys, Number(settings.moral_rating_deadline_s));
     const answer = choiceAnswer(snapshot.units.decision_choice?.response, choiceKeys);
     const strategy = choiceStrategy(answer, plan.action_strategy);
     const outcome = strategy ? outcomeForSnapshot(snapshot, plan, choiceKeys) : null;
+    const evaluation = outcome ? ratingResult(snapshot, "outcome_evaluation", maxSteps, outcomeScale, ratingKeys,
+      Number(settings.outcome_rating_deadline_s)) : null;
     const row = {
       choice_key: snapshot.units.decision_choice?.response ?? "",
       choice_answer: answer,
       choice_strategy: strategy,
-      choice_rt: typeof snapshot.units.decision_choice?.rt === "number" ? snapshot.units.decision_choice.rt : null,
+      choice_rt: answer && typeof snapshot.units.decision_choice?.rt === "number" ? snapshot.units.decision_choice.rt : null,
       choice_timed_out: answer === null,
-      reinforced_strategy: outcome?.reinforced_strategy ?? null,
+      reinforced_strategy: plan.environment === "cbr_success" ? "cbr" : "rule",
+      outcome_stim_id: outcome ? `outcome_${plan.item_id}_${answer}_${outcome.outcome_valence}` : null,
       outcome_valence: outcome?.outcome_valence ?? null,
       environment_aligned: outcome?.environment_aligned ?? null,
-      moral_rating: moralConfirmed
-        ? ratingValue(snapshot, "moral_judgment", Number(settings.max_adjustment_steps), moralScale, ratingKeys)
-        : null,
-      moral_rating_adjustments: moralResponses.filter((key) => key !== ratingKeys.confirm).length,
-      moral_rating_timed_out: !moralConfirmed,
-      outcome_rating: outcomeConfirmed
-        ? ratingValue(snapshot, "outcome_evaluation", Number(settings.max_adjustment_steps), outcomeScale, ratingKeys)
-        : null,
-      outcome_rating_adjustments: outcomeResponses.filter((key) => key !== ratingKeys.confirm).length,
-      outcome_rating_timed_out: outcome !== null && !outcomeConfirmed
+      moral_rating: moral.rating,
+      moral_rating_rt: moral.rt,
+      moral_rating_adjustments: moral.adjustments,
+      moral_rating_timed_out: moral.timedOut,
+      moral_rating_step_limit: moral.stepLimit,
+      outcome_rating: evaluation?.rating ?? null,
+      outcome_rating_rt: evaluation?.rt ?? null,
+      outcome_rating_adjustments: evaluation?.adjustments ?? 0,
+      outcome_rating_timed_out: evaluation?.timedOut ?? false,
+      outcome_rating_step_limit: evaluation?.stepLimit ?? false
     };
     Object.entries(row).forEach(([key, value]) => helpers.setTrialState(key, value));
   });

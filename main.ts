@@ -56,14 +56,13 @@ function waitScreen(
   id: string,
   stimId: string,
   index: number,
-  values?: (rows: ReducedTrialRow[]) => Record<string, unknown>
+  values: (rows: ReducedTrialRow[]) => Record<string, unknown>,
+  onsetTrigger: number | null = null
 ): CompiledTrial {
   const trial = excludedTrial(id, index);
-  const stimulus = values
-    ? (_snapshot: unknown, runtime: { getReducedRows(): ReducedTrialRow[] }) =>
-        stimBank.get_and_format(stimId, values(runtime.getReducedRows()))
-    : stimBank.get(stimId);
-  const unit = trial.unit(id).addStim(stimulus as any);
+  const unit = trial.unit(id).addStim((_snapshot, runtime) =>
+    stimBank.get_and_format(stimId, values(runtime.getReducedRows()))
+  );
   set_trial_context(unit, {
     trial_id: id,
     phase: id,
@@ -74,7 +73,7 @@ function waitScreen(
     task_factors: { stage: id },
     stim_id: stimId
   });
-  unit.waitAndContinue({ keys: ["space"] });
+  unit.waitAndContinue({ keys: ["space"], onset_trigger: onsetTrigger });
   return trial.build();
 }
 
@@ -90,10 +89,11 @@ async function buildTrials(
     Number(settings.overall_seed),
     settings.environments as string[]
   );
-  const schedule = buildSchedule(settings, environment);
+  const demo = subjectData.preview_mode === "demo";
+  const schedule = buildSchedule(settings, environment, demo);
   const trials: CompiledTrial[] = [
     signal("experiment_start", triggers.exp_onset, -2),
-    waitScreen(stimBank, "instruction", "instruction_text", -1),
+    waitScreen(stimBank, "instruction", "instruction_text", -1, () => ({ total_trials: schedule.length })),
     signal("block_start", triggers.block_onset, 0)
   ];
   schedule.forEach((plan, index) => {
@@ -103,12 +103,16 @@ async function buildTrials(
       trial_index: index + 1,
       condition: plan.item_id
     });
+    trial.setTrialState("subject_id", String(subjectData.subject_id));
+    trial.setTrialState("run_mode", demo ? "demo" : "human");
+    trial.setTrialState("synthetic_fixture", demo);
+    trial.setTrialState("schedule_seed", settings.overall_seed);
     runTrial(trial, plan, { settings, stimBank, block_idx: 0 });
     trials.push(trial.build());
   });
   trials.push(
     signal("block_end", triggers.block_end, schedule.length + 1),
-    waitScreen(stimBank, "good_bye", "good_bye_text", schedule.length + 2, (rows) => summarizeTrials(rows)),
+    waitScreen(stimBank, "good_bye", "good_bye_text", schedule.length + 2, summarizeTrials, triggers.good_bye_onset),
     signal("experiment_end", triggers.exp_end, schedule.length + 3)
   );
   return trials;

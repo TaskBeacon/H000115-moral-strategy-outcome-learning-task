@@ -88,7 +88,9 @@ export async function assignEnvironment(
   seed: number,
   environments: readonly string[]
 ): Promise<Environment> {
-  if (!environments.length) throw new Error("At least one learning environment is required");
+  if (environments.join(",") !== "cbr_success,rule_success") {
+    throw new Error("Expected the canonical CBR and rule environments in assignment order");
+  }
   const message = `${Math.trunc(seed)}:${subjectId}`;
   const digest = globalThis.crypto?.subtle
     ? new Uint8Array(await globalThis.crypto.subtle.digest("SHA-256", new TextEncoder().encode(message)))
@@ -102,10 +104,15 @@ export async function assignEnvironment(
   return selected;
 }
 
-export function buildSchedule(settings: SettingsView, environment: Environment): TrialPlan[] {
+export function buildSchedule(settings: SettingsView, environment: Environment, demo = false): TrialPlan[] {
   const order = settings.dilemma_order as string[];
   const bank = settings.dilemma_bank as Record<string, DilemmaSpec>;
-  return order.map((itemId, index) => {
+  if (settings.seed_mode !== "same_across_sub" || settings.total_blocks !== 1 ||
+      settings.total_trials !== 13 || order.length !== 13 || new Set(order).size !== 13 ||
+      settings.conditions.join(",") !== order.join(",")) {
+    throw new Error("Expected one fixed-seed block in the full 13-dilemma order");
+  }
+  const plans = order.map((itemId, index) => {
     const source = bank[itemId];
     if (!source) throw new Error(`Dilemma material not found: ${itemId}`);
     if (source.action_strategy !== "cbr" && source.action_strategy !== "rule") {
@@ -113,6 +120,10 @@ export function buildSchedule(settings: SettingsView, environment: Environment):
     }
     return { ...source, item_id: itemId, item_index: index + 1, environment };
   });
+  if (plans.filter((plan) => plan.action_strategy === "cbr").length !== 8) {
+    throw new Error("Expected eight CBR and five rule actions");
+  }
+  return demo ? [plans[0], plans[4]] : plans;
 }
 
 export function choiceAnswer(responseKey: unknown, choiceKeys: Record<string, unknown>): Answer | null {
@@ -164,14 +175,13 @@ export function ratingValue(
   scale: RatingScale,
   keys: Record<string, string>
 ): number {
-  const delta = ratingResponses(snapshot, prefix, beforeStep).reduce((sum, key) => {
-    if (key === keys.decrement) return sum - scale.step;
-    if (key === keys.increment) return sum + scale.step;
-    if (key === keys.coarse_decrement) return sum - scale.coarse_step;
-    if (key === keys.coarse_increment) return sum + scale.coarse_step;
-    return sum;
-  }, 0);
-  return Math.min(scale.maximum, Math.max(scale.minimum, scale.initial + delta));
+  const deltas: Record<string, number> = {
+    [keys.decrement]: -scale.step, [keys.increment]: scale.step,
+    [keys.coarse_decrement]: -scale.coarse_step, [keys.coarse_increment]: scale.coarse_step
+  };
+  return ratingResponses(snapshot, prefix, beforeStep).reduce((value, key) =>
+    Math.min(scale.maximum, Math.max(scale.minimum, value + (deltas[key] ?? 0))), scale.initial
+  );
 }
 
 export function remainingRatingTime(
@@ -183,7 +193,7 @@ export function remainingRatingTime(
   const elapsed = Array.from({ length: beforeStep }, (_, index) =>
     closeTimeAt(snapshot, ratingLabel(prefix, index))
   ).reduce((sum, value) => sum + value, 0);
-  return Math.max(0.001, deadline - elapsed);
+  return Math.max(0, deadline - elapsed);
 }
 
 export function shouldRunRating(
@@ -201,7 +211,30 @@ export function shouldRunRating(
       return false;
     }
   }
-  return remainingRatingTime(snapshot, prefix, stepIndex, deadline) > 0.001;
+  return remainingRatingTime(snapshot, prefix, stepIndex, deadline) > 0;
+}
+
+export function ratingResult(
+  snapshot: TrialSnapshot,
+  prefix: string,
+  maxSteps: number,
+  scale: RatingScale,
+  keys: Record<string, string>,
+  deadline: number
+) {
+  const responses = ratingResponses(snapshot, prefix, maxSteps);
+  const confirmed = responses.includes(keys.confirm);
+  const stepLimit = !confirmed && responses.length === maxSteps &&
+    remainingRatingTime(snapshot, prefix, maxSteps, deadline) > 0;
+  const rts = responses.map((_, index) => snapshot.units[ratingLabel(prefix, index)]?.rt);
+  return {
+    rating: confirmed ? ratingValue(snapshot, prefix, responses.length, scale, keys) : null,
+    rt: confirmed && rts.every((rt): rt is number => typeof rt === "number")
+      ? rts.reduce((sum, rt) => sum + rt, 0) : null,
+    adjustments: responses.filter((key) => key !== keys.confirm).length,
+    timedOut: !confirmed && !stepLimit,
+    stepLimit
+  };
 }
 
 export function outcomeForSnapshot(
@@ -221,6 +254,7 @@ export function summarizeTrials(rows: ReducedTrialRow[]) {
     cbr_choices: choices.filter((value) => value === "cbr").length,
     rule_choices: choices.filter((value) => value === "rule").length,
     aligned_choices: rows.filter((row) => row.environment_aligned === true).length,
+    moral_rating_count: rows.filter((row) => typeof row.moral_rating === "number").length,
     outcome_rating_count: rows.filter((row) => typeof row.outcome_rating === "number").length
   };
 }

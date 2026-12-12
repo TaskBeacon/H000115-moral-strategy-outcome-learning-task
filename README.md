@@ -17,6 +17,14 @@ npm run dev -- --host 127.0.0.1
 
 Open `http://127.0.0.1:5173/?task=H000115-moral-strategy-outcome-learning-task`.
 
+The demo uses fictional participant details and the first and fifth dilemmas, retaining source item numbers 1 and 5. Press Space to start. On each scale, use Left/Right for one point or PageDown/PageUp for ten and Space to confirm. Press F for Yes or J for No. Choosing F twice shows opposite outcome valences. Press Space on the summary to finish.
+
+## Export and interpretation
+
+The demo produces two reduced rows with `run_mode=demo` and `synthetic_fixture=true`. Participant sessions produce 13 rows with `run_mode=human` and `synthetic_fixture=false`. Each row includes `subject_id`, `schedule_seed`, environment and the displayed `outcome_stim_id`. Enrollment preserves seed 115115 for SHA-256 assignment with the subject ID. Subject 115 receives rule success. Earlier builds could overwrite the seed during enrollment. Use the recorded environment when analyzing older sessions.
+
+Rating RT is the sum of key response times in seconds through confirmation. Adjustments clip at each endpoint. Unconfirmed ratings are null, with separate `*_rating_timed_out` and `*_rating_step_limit` flags for time and the 205-capture ceiling. After a missing choice the assigned reinforcement rule remains known, but no outcome is shown. Strategy, valence, alignment and evaluation are null, and the skipped evaluation is never counted as a timeout.
+
 ## Validation
 
 ```powershell
